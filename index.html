@@ -1,54 +1,321 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="RealCheck helps you investigate whether an image may be AI-generated.">
-  <title>RealCheck — AI Image Detector</title>
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-  <div class="app">
-    <nav class="navbar">
-      <div class="logo">REALCHECK<span>.</span></div>
-      <div class="free-tag">AI IMAGE DETECTOR</div>
-    </nav>
-    <main>
-      <section class="hero">
-        <div class="eyebrow">IMAGE AUTHENTICITY CHECK</div>
-        <h1>Is it real<br><span>or AI generated?</span></h1>
-        <p>Upload an image and let RealCheck investigate the signals behind it.</p>
-      </section>
-      <section class="upload-card">
-        <div class="upload-area" id="uploadArea">
-          <div class="upload-icon">↑</div>
-          <h3>Upload your image</h3>
-          <p>Click here to browse your files</p>
-          <span>JPG · PNG · WEBP · MAX 10 MB</span>
-          <input type="file" id="imageInput" accept="image/jpeg,image/png,image/webp" hidden>
-        </div>
-        <img id="imagePreview" alt="Selected image preview" hidden>
-        <button id="analyzeBtn" disabled>ANALYZE IMAGE →</button>
-        <div id="result"></div>
-      </section>
-      <section class="how">
-        <h2>How it works</h2>
-        <div class="steps">
-          <div><b>01</b><h3>Upload</h3><p>Select an image from your device.</p></div>
-          <div><b>02</b><h3>Analyze</h3><p>Our detection service checks available signals.</p></div>
-          <div><b>03</b><h3>Discover</h3><p>Review the result and supporting evidence.</p></div>
-        </div>
-      </section>
-    </main>
-    <footer>
-      <div class="footer-content">
-        <div class="footer-brand"><strong>REALCHECK<span>.</span></strong><p>Know what you're looking at.</p></div>
-        <div class="footer-links"><a href="mailto:contact@realcheck.app">Contact</a></div>
-        <p class="footer-copy">© 2026 REALCHECK. All rights reserved.</p>
-        <p class="footer-note">AI detection is an estimate, not definitive proof of an image's origin.</p>
+<style>
+  
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #080d18;
+  color: #f4f6ff;
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+}
+
+.app {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% 0%, #172b50 0%, transparent 55%),
+    #080d18;
+  overflow: hidden;
+}
+
+.navbar {
+  height: 85px;
+  max-width: 1150px;
+  margin: auto;
+  padding: 0 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #ffffff12;
+}
+
+.logo {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.logo span {
+  color: #6b91ff;
+}
+
+.free-tag {
+  color: #a9bcff;
+  background: #19294a;
+  border: 1px solid #344d7e;
+  padding: 9px 16px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+main {
+  max-width: 850px;
+  margin: auto;
+  padding: 90px 25px 70px;
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.eyebrow {
+  color: #7d9fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 22px;
+}
+
+.hero h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(42px, 7vw, 68px);
+  letter-spacing: -3px;
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
+
+.hero h1 span {
+  background: linear-gradient(90deg, #7ba3ff, #a58bff);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.hero > p {
+  color: #9aa8c0;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.upload-card {
+  background: #111b2d;
+  border: 1px solid #283957;
+  border-radius: 22px;
+  padding: 30px;
+  box-shadow: 0 25px 80px #00000055;
+}
+
+.upload-area {
+  border: 1.5px dashed #49618c;
+  background: #16243b;
+  border-radius: 16px;
+  padding: 55px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.upload-area:hover {
+  border-color: #83a4ff;
+  background: #1a2c49;
+}
+
+.upload-icon {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  background: #263d68;
+  color: #8eafff;
+  font-size: 32px;
+}
+
+.upload-area h3 {
+  font-size: 19px;
+  margin-bottom: 10px;
+}
+
+.upload-area p {
+  color: #a2b0c7;
+  margin-bottom: 15px;
+}
+
+.upload-area span {
+  color: #7185a6;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+#imagePreview {
+  display: block;
+  max-width: 100%;
+  max-height: 350px;
+  margin: 22px auto 0;
+  border-radius: 14px;
+  object-fit: contain;
+}
+
+#imagePreview[hidden] {
+  display: none;
+}
+
+#analyzeBtn {
+  width: 100%;
+  margin-top: 22px;
+  padding: 17px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #527eff, #8068ed);
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+#analyzeBtn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px #527eff55;
+}
+
+#analyzeBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+#result {
+  margin-top: 15px;
+}
+
+.how {
+  margin-top: 85px;
+  text-align: center;
+}
+
+.how h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 28px;
+  margin-bottom: 35px;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.steps > div {
+  padding: 25px 15px;
+  background: #111b2d;
+  border: 1px solid #263650;
+  border-radius: 15px;
+}
+
+.steps b {
+  display: block;
+  color: #83a4ff;
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+
+.steps p {
+  color: #aab6cb;
+  font-size: 13px;
+}
+
+footer {
+  padding: 28px 15px;
+  text-align: center;
+  border-top: 1px solid #ffffff12;
+  color: #697991;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+@media (max-width: 600px) {
+  main {
+    padding-top: 65px;
+  }
+
+  .upload-card {
+    padding: 16px;
+  }
+
+  .steps {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    letter-spacing: -2px;
+  }
+}</style>
+<div class="app">
+  <nav class="navbar">
+    <div class="logo">REAL<span>CHECK.</span></div>
+    <div class="free-tag">1 FREE CHECK</div>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow">THE TRUTH BEHIND EVERY IMAGE</div>
+      <h1>Real or <span>Artificial?</span></h1>
+      <p>Discover whether an image was created by artificial intelligence.</p>
+    </section>
+
+    <section class="upload-card">
+      <div class="upload-area" id="uploadArea">
+        <div class="upload-icon">↑</div>
+        <h3>Upload your image</h3>
+        <p>Drag and drop or click to browse</p>
+        <span>JPG · PNG · WEBP</span>
+        <input type="file" id="imageInput" accept="image/png,image/jpeg,image/webp" hidden>
       </div>
-    </footer>
+
+      <img id="imagePreview" alt="Your uploaded image" hidden>
+
+      <button id="analyzeBtn" disabled>ANALYZE IMAGE →</button>
+      <div id="result"></div>
+    </section>
+
+    <section class="how">
+      <section class="trust-section">
+  <div class="trust-content">
+    <div class="eyebrow">UNDERSTANDING AI DETECTION</div>
+    <h2>Can AI detectors be trusted?</h2>
+    <p class="trust-intro">
+      AI detection is not an exact science. Even advanced tools can sometimes mistake real photographs for AI-generated images, or miss AI-generated content.
+    </p>
+
+    <div class="trust-grid">
+      <div class="trust-item">
+        <b>01</b>
+        <h3>False positives</h3>
+        <p>A real photograph may sometimes be incorrectly flagged as AI-generated.</p>
+      </div>
+
+      <div class="trust-item">
+        <b>02</b>
+        <h3>False negatives</h3>
+        <p>AI-generated images may sometimes pass detection checks.</p>
+      </div>
+
+      <div class="trust-item">
+        <b>03</b>
+        <h3>Results are estimates</h3>
+        <p>RealCheck analyzes available signals to provide an indication, not definitive proof of an image's origin.</p>
+      </div>
+    </div>
+
+    <p class="trust-goal">
+      <strong>Our goal</strong><br>
+      Help people make more informed decisions about the images they see online.
+    </p>
   </div>
-  <script src="script.js"></script>
-</body>
-</html>
+</section>
+  </main>
+
+  <footer>
+    REALCHECK © 2026 · KNOW WHAT YOU'RE LOOKING AT.
+  </footer>
+</div>
