@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="RealCheck helps you investigate whether an image may be AI-generated.">
+  <title>RealCheck — AI Image Detector</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <nav class="navbar">
+      <div class="logo">REALCHECK<span>.</span></div>
+      <div class="free-tag">AI IMAGE DETECTOR</div>
+    </nav>
+    <main>
+      <section class="hero">
+        <div class="eyebrow">IMAGE AUTHENTICITY CHECK</div>
+        <h1>Is it real<br><span>or AI generated?</span></h1>
+        <p>Upload an image and let RealCheck investigate the signals behind it.</p>
+      </section>
+      <section class="upload-card">
+        <div class="upload-area" id="uploadArea">
+          <div class="upload-icon">↑</div>
+          <h3>Upload your image</h3>
+          <p>Click here to browse your files</p>
+          <span>JPG · PNG · WEBP · MAX 10 MB</span>
+          <input type="file" id="imageInput" accept="image/jpeg,image/png,image/webp" hidden>
+        </div>
+        <img id="imagePreview" alt="Selected image preview" hidden>
+        <button id="analyzeBtn" disabled>ANALYZE IMAGE →</button>
+        <div id="result"></div>
+      </section>
+      <section class="how">
+        <h2>How it works</h2>
+        <div class="steps">
+          <div><b>01</b><h3>Upload</h3><p>Select an image from your device.</p></div>
+          <div><b>02</b><h3>Analyze</h3><p>Our detection service checks available signals.</p></div>
+          <div><b>03</b><h3>Discover</h3><p>Review the result and supporting evidence.</p></div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="footer-content">
+        <div class="footer-brand"><strong>REALCHECK<span>.</span></strong><p>Know what you're looking at.</p></div>
+        <div class="footer-links"><a href="mailto:contact@realcheck.app">Contact</a></div>
+        <p class="footer-copy">© 2026 REALCHECK. All rights reserved.</p>
+        <p class="footer-note">AI detection is an estimate, not definitive proof of an image's origin.</p>
+      </div>
+    </footer>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
