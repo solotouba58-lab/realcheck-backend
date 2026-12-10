@@ -13,7 +13,8 @@ const upload = multer({
 });
 
 app.use(cors({
-  origin: "https://es-d-20271634420261212-01a26173-9e9d-7eb8-a5bf-a133e0c96242.codepen.dev"
+  app.use(cors({
+  origin: "https://realcheck-website.onrender.com"
 }));
 
 app.get("/", (req, res) => {
